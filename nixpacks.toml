@@ -1,0 +1,25 @@
+# nixpacks.toml
+
+[phases.setup]
+# Definimos los paquetes necesarios (PHP 8.2 y extensiones críticas)
+nixPkgs = [
+    'php82', 
+    'php82Extensions.pdo', 
+    'php82Extensions.pdo_mysql', 
+    'php82Extensions.mbstring', 
+    'php82Extensions.xml', 
+    'composer'
+]
+
+[phases.build]
+# Comandos para preparar la aplicación en el servidor
+cmds = [
+    'composer install --no-dev --optimize-autoloader',
+    'php artisan config:cache',
+    'php artisan route:cache',
+    'php artisan view:cache',
+]
+
+[start]
+# Comando para iniciar la App: migra la base de datos y enciende el servidor
+cmd = 'php artisan migrate --force && php artisan serve --host=0.0.0.0 --port=$PORT'
